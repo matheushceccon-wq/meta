@@ -31,32 +31,228 @@
         </div>
     </header>
 
-    <div class="painel">
-        <div class="visao">
-            <div>
-                <strong>Visão: Técnico de Manutenção</strong>
-                <span>Controles ampliados, alertas críticos em destaque e acesso direto à OS.</span>
+    <main class="conteudo">
+        <div class="painel">
+            <div class="visao">
+                <div>
+                    <strong>Visão: Técnico de Manutenção</strong>
+                    <span>Controles ampliados, alertas críticos em destaque e acesso direto à OS.</span>
+                </div>
+                <small>🛡️ Dados Restritos</small>
             </div>
-            <small>🛡️ Dados Restritos</small>
         </div>
-    </div>
+
+        <div class="titulo-pagina">
+            <strong>Monitoramento de Linha de Produção</strong>
+        </div>
+
+        <div class="alerta">
+            <div>
+                <b>AÇÃO IMEDIATA NECESSÁRIA</b> <small>2 equipamento(s) em falha crítica</small>
+                <h3>Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</h3>
+                <p>Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p>
+            </div>
+            <div>
+                <button>🔍 Inspecionar Robô</button>
+                <button>🔧 Abrir OS Urgente</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="quadrado">
+                <div class="card-topo">
+                    <span class="card-titulo">OEE GLOBAL DA PLANTA</span>
+                    <span class="icone azul">⏱️</span>
+                </div>
+                <div class="card-valor">
+                    <span class="num">78.4%</span>
+                    <span class="tag azul">Meta: 85%</span>
+                </div>
+                <p class="card-desc">Eficiência Global dos Equipamentos no turno</p>
+            </div>
+
+            <div class="quadrado">
+                <div class="card-topo">
+                    <span class="card-titulo">ATIVOS EM OPERAÇÃO (OK)</span>
+                    <span class="icone verde">✔</span>
+                </div>
+                <div class="card-valor">
+                    <span class="num verde-txt">2</span>
+                    <span class="de">de 8 ativos</span>
+                </div>
+                <p class="card-desc">Parâmetros nominais de corrente e vibração</p>
+            </div>
+
+            <div class="quadrado">
+                <div class="card-topo">
+                    <span class="card-titulo">ALERTA PREDITIVO (ATENÇÃO)</span>
+                    <span class="icone amarelo">⚠️</span>
+                </div>
+                <div class="card-valor">
+                    <span class="num amarelo-txt">2</span>
+                    <span class="tag amarelo">Monitorar</span>
+                </div>
+                <p class="card-desc">Desvio de temperatura ou ciclo próximo à revisão</p>
+            </div>
+
+            <div class="quadrado">
+                <div class="card-topo">
+                    <span class="card-titulo">PARADA / FALHA CRÍTICA</span>
+                    <span class="icone vermelho">✖</span>
+                </div>
+                <div class="card-valor">
+                    <span class="num vermelho-txt">2</span>
+                    <span class="tag vermelho">Crítico</span>
+                </div>
+                <p class="card-desc">Equipamentos bloqueados aguardando OS</p>
+            </div>
+        </div>
+
+        <section class="filtros">
+            <div class="filtros-linha">
+                <div class="campo campo-busca">
+                    <label for="busca">BUSCAR ATIVO / CÓDIGO IOT</label>
+                    <div class="input-icone">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <input type="text" id="busca" placeholder="Ex: R-01, KUKA, Solda, Prensa...">
+                    </div>
+                </div>
+
+                <div class="campo campo-setor">
+                    <label for="setor">SETOR DA PLANTA</label>
+                    <select id="setor">
+                        <option value="todos">Todos os Setores (4)</option>
+                        <option>Solda Ponto</option>
+                        <option>Solda MIG</option>
+                        <option>Estamparia</option>
+                        <option>Pintura</option>
+                    </select>
+                </div>
+
+                <button class="btn-limpar" id="limpar">⛛ Limpar Filtros</button>
+            </div>
+
+            <div class="estado">
+                <span class="estado-label">ESTADO:</span>
+                <button class="chip ativo" data-estado="todos">Todos</button>
+                <button class="chip" data-estado="ok"><i class="dot verde-dot"></i>Ok (Normal)</button>
+                <button class="chip" data-estado="atencao"><i class="dot amarelo-dot"></i>Atenção</button>
+                <button class="chip" data-estado="falha"><i class="dot vermelho-dot"></i>Falha Crítica</button>
+            </div>
+        </section>
+
+        <section class="ativos" id="ativos">
+            <div class="ativo-card falha" data-estado="falha" data-setor="Solda Ponto" data-busca="r-01 robô solda ponto kuka kr-210 solda ponto">
+                <div class="ativo-topo">
+                    <span class="ativo-cod">R-01</span>
+                    <span class="ativo-tag falha-tag">FALHA</span>
+                </div>
+                <h4>Robô Solda Ponto KUKA KR-210</h4>
+                <small>Setor: Solda Ponto</small>
+                <p class="ativo-desc">Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p>
+                <div class="metricas">
+                    <div><span>TEMP.</span><b class="vermelho-txt">94°C</b></div>
+                    <div><span>OEE</span><b>61.5%</b></div>
+                    <div><span>VIBRAÇÃO</span><b>4.2</b></div>
+                </div>
+                <div class="ativo-botoes">
+                    <button class="btn-det">Detalhes</button>
+                    <button class="btn-os os-vermelho">Abrir OS</button>
+                </div>
+            </div>
+            <div class="ativo-card atencao" data-estado="atencao" data-setor="Solda MIG" data-busca="r-02 robô solda mig abb irb-2600 solda mig">
+                <div class="ativo-topo">
+                    <span class="ativo-cod">R-02</span>
+                    <span class="ativo-tag atencao-tag">ATENÇÃO</span>
+                </div>
+                <h4>Robô Solda MIG ABB IRB-2600</h4>
+                <small>Setor: Solda MIG</small>
+                <p class="ativo-desc">Oscilação na vazão do gás de proteção e proximidade do limite térmico (76°C).</p>
+                <div class="metricas">
+                    <div><span>TEMP.</span><b>76°C</b></div>
+                    <div><span>OEE</span><b>83%</b></div>
+                    <div><span>VIBRAÇÃO</span><b>3.1</b></div>
+                </div>
+                <div class="ativo-botoes">
+                    <button class="btn-det">Detalhes</button>
+                    <button class="btn-os os-azul">Abrir OS</button>
+                </div>
+            </div>
+            <div class="ativo-card falha" data-estado="falha" data-setor="Estamparia" data-busca="p-04 prensa hidráulica schuler 800t estamparia">
+                <div class="ativo-topo">
+                    <span class="ativo-cod">P-04</span>
+                    <span class="ativo-tag falha-tag">FALHA</span>
+                </div>
+                <h4>Prensa Hidráulica Schuler 800T</h4>
+                <small>Setor: Estamparia</small>
+                <p class="ativo-desc">Queda abrupta de pressão no circuito hidráulico secundário e vibração elevada.</p>
+                <div class="metricas">
+                    <div><span>TEMP.</span><b class="vermelho-txt">88°C</b></div>
+                    <div><span>OEE</span><b>54%</b></div>
+                    <div><span>VIBRAÇÃO</span><b>6.8</b></div>
+                </div>
+                <div class="ativo-botoes">
+                    <button class="btn-det">Detalhes</button>
+                    <button class="btn-os os-vermelho">Abrir OS</button>
+                </div>
+            </div>
+            <div class="ativo-card ok" data-estado="ok" data-setor="Solda Ponto" data-busca="r-05 robô solda ponto fanuc r-2000ic solda ponto">
+                <div class="ativo-topo">
+                    <span class="ativo-cod">R-05</span>
+                    <span class="ativo-tag ok-tag">OK</span>
+                </div>
+                <h4>Robô Solda Ponto FANUC R-2000iC</h4>
+                <small>Setor: Solda Ponto</small>
+                <p class="ativo-desc">Operando dentro dos parâmetros ideais.</p>
+                <div class="metricas">
+                    <div><span>TEMP.</span><b>58°C</b></div>
+                    <div><span>OEE</span><b>94.8%</b></div>
+                    <div><span>VIBRAÇÃO</span><b>1.4</b></div>
+                </div>
+                <div class="ativo-botoes">
+                    <button class="btn-det">Detalhes</button>
+                    <button class="btn-os os-azul">Abrir OS</button>
+                </div>
+            </div>
+            <div class="ativo-card ok" data-estado="ok" data-setor="Pintura" data-busca="pt-02 cabine pintura eletrostática dürr pintura">
+                <div class="ativo-topo">
+                    <span class="ativo-cod">PT-02</span>
+                    <span class="ativo-tag ok-tag">OK</span>
+                </div>
+                <h4>Cabine Pintura Eletrostática Dürr</h4>
+                <small>Setor: Pintura</small>
+                <p class="ativo-desc">Pressão positiva de cabine e exaustão estabilizadas.</p>
+                <div class="metricas">
+                    <div><span>TEMP.</span><b>26°C</b></div>
+                    <div><span>OEE</span><b>91.5%</b></div>
+                    <div><span>VIBRAÇÃO</span><b>8.9</b></div>
+                </div>
+                <div class="ativo-botoes">
+                    <button class="btn-det">Detalhes</button>
+                    <button class="btn-os os-azul">Abrir OS</button>
+                </div>
+            </div>
+            <div class="ativo-card atencao" data-estado="atencao" data-setor="Solda MIG" data-busca="r-08 robô solda mig yaskawa motoman solda mig">
+                <div class="ativo-topo">
+                    <span class="ativo-cod">R-08</span>
+                    <span class="ativo-tag atencao-tag">ATENÇÃO</span>
+                </div>
+                <h4>Robô Solda MIG Yaskawa Motoman</h4>
+                <small>Setor: Solda MIG</small>
+                <p class="ativo-desc">Contador atingiu 98.6% de vida útil preventiva do redutor do eixo 3.</p>
+                <div class="metricas">
+                    <div><span>TEMP.</span><b>71°C</b></div>
+                    <div><span>OEE</span><b>85.4%</b></div>
+                    <div><span>VIBRAÇÃO</span><b>2.7</b></div>
+                </div>
+                <div class="ativo-botoes">
+                    <button class="btn-det">Detalhes</button>
+                    <button class="btn-os os-azul">Abrir OS</button>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script src="script.js"></script>
 </body>
 </html>
-
-<div class="titulo-pagina"> 
-<strong>Monitoramento de Linha de Produção</strong>
-</div>
-
-<div class="alerta">
-    <div>
-        <b>AÇÃO IMEDIATA NECESSÁRIA</b> <small>2 equipamento(s) em falha crítica</small>
-        <h3>Robô Solda Ponto KUKA KR-210 (R-01) — Solda Ponto</h3>
-        <p>Sobreaquecimento crítico no transformador de solda (94°C). Bloqueio automático acionado.</p>
-    </div>
-    <div>
-        <button>🔍 Inspecionar Robô</button>
-        <button>🔧 Abrir OS Urgente</button>
-    </div>
-</div>
